@@ -1,0 +1,29 @@
+services:
+  campusfind-ai:
+    build:
+      context: .
+      args:
+        INSTALL_YOLO: ${INSTALL_YOLO:-0}
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      APP_VERSION: 0.1.0
+      LOST_FOUND_ADMIN_TOKEN: ${LOST_FOUND_ADMIN_TOKEN:?set LOST_FOUND_ADMIN_TOKEN}
+      LOST_FOUND_DB_PATH: /app/data/lost_items.sqlite3
+      LOST_FOUND_UPLOAD_DIR: /app/storage/uploads
+      LOST_FOUND_MAX_UPLOAD_BYTES: 5242880
+      LOST_FOUND_ALLOWED_IMAGE_TYPES: image/jpeg,image/png,image/webp
+      LOST_FOUND_AI_BACKEND: ${LOST_FOUND_AI_BACKEND:-stub}
+      LOST_FOUND_AI_MODEL_PATH: ${LOST_FOUND_AI_MODEL_PATH:-yolov8n.pt}
+      LOST_FOUND_AI_DEVICE: ${LOST_FOUND_AI_DEVICE:-cpu}
+      LOST_FOUND_AI_CONFIDENCE_THRESHOLD: ${LOST_FOUND_AI_CONFIDENCE_THRESHOLD:-0.25}
+      PORT: 8000
+    volumes:
+      - campusfind-data:/app/data
+      - campusfind-uploads:/app/storage/uploads
+    restart: unless-stopped
+
+volumes:
+  campusfind-data:
+  campusfind-uploads:
